@@ -16,7 +16,7 @@ The system is designed to be scalable, maintainable, and flexible enough to supp
 
 ---
 
-## Quick Start (No Code)
+## Quick Start
 
 1. Add **PlayerEventBase** to your player root object  
 2. Add **TimeManager** to any object that should manage rewindable entities  
@@ -80,7 +80,7 @@ It automatically resolves `PlayerEventBase` from the parent hierarchy, allowing 
 Any component that supports rewinding must implement `IRewindable`.
 
 Each rewindable component:
-- Owns a unique ID
+- Can expose an ID for gameplay code
 - Defines how its state is saved
 - Defines how its state is restored
 
@@ -106,7 +106,7 @@ This allows full control over what “rewind” means per object.
   States are saved at fixed intervals. Older states are discarded once the buffer limit is reached.
 
 - **Independent Object Rewind**  
-  Each object is rewound using its unique ID, ensuring correct state restoration.
+  Each component has its own slot in a circular buffer. Capacity is the rewind duration divided by the sample interval, rounded up. Ghost delay is capped at this capacity.
 
 - **Copy Mode (Ghost Preview)**  
   An optional semi-transparent, non-interactive clone visualizes delayed past states.
@@ -149,11 +149,15 @@ This design avoids singletons and hard references.
 
 ### RandomIdGiver
 
-Ensures every rewindable component receives a unique, collision-free ID.
+This compatibility helper returns sequential IDs.
 
-This guarantees correct state-to-object mapping during rewind operations.
+Keep the target hierarchy stable during play. The ghost matches components by hierarchy order, including repeated types.
 
 ---
+
+## Tests
+
+Copy Code and Tests into Assets in a project with Unity Test Framework. Run SimpleTimeRewind.Tests in the Play Mode tab of Test Runner.
 
 ## Design Goals
 
@@ -182,4 +186,3 @@ This guarantees correct state-to-object mapping during rewind operations.
 - Global time scaling can be refactored for per-entity effects if required.
 
 ---
-

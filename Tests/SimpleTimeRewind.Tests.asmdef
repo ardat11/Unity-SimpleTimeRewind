@@ -1,0 +1,5 @@
+{
+    "name": "SimpleTimeRewind.Tests",
+    "references": ["SimpleTimeRewind"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}
