@@ -16,6 +16,18 @@ The system is designed to be scalable, maintainable, and flexible enough to supp
 
 ---
 
+## Install with Unity Package Manager
+
+In Unity 6, open **Window > Package Manager**, choose **Install package from git URL** and enter
+
+```text
+https://github.com/ardat11/Unity-SimpleTimeRewind.git
+```
+
+Use one installation per project. Back up custom assets before removing older copies from Assets. If your code uses an assembly definition, reference `SimpleTimeRewind`.
+
+When migrating from loose scripts, check scene and prefab references. Older copies of this repository did not include script GUIDs.
+
 ## Quick Start
 
 1. Add **PlayerEventBase** to your player root object  
@@ -157,7 +169,7 @@ Keep the target hierarchy stable during play. The ghost matches components by hi
 
 ## Tests
 
-Copy Code and Tests into Assets in a project with Unity Test Framework. Run SimpleTimeRewind.Tests in the Play Mode tab of Test Runner.
+With Unity Test Framework installed, add `com.ardat11.simple-time-rewind` to the top-level `testables` array in `Packages/manifest.json`. Run `SimpleTimeRewind.Tests` in the Play Mode tab of Test Runner.
 
 ## Design Goals
 
