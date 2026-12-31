@@ -1,5 +1,7 @@
 # Unity Time Rewind & Event-Based Player System
 
+[![Tests](https://github.com/ardat11/Unity-SimpleTimeRewind/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ardat11/Unity-SimpleTimeRewind/actions/workflows/ci.yml)
+
 This repository provides a modular **time rewind system** for Unity, built on top of a **decoupled, event-driven player architecture**.  
 The system is designed to be scalable, maintainable, and flexible enough to support complex temporal mechanics without tight coupling between gameplay systems.
 
@@ -198,3 +200,9 @@ With Unity Test Framework installed, add `com.ardat11.simple-time-rewind` to the
 - Global time scaling can be refactored for per-entity effects if required.
 
 ---
+
+## Continuous integration and releases
+
+Every branch push and pull request runs the Unity-independent NUnit tests on .NET 8 and checks the UPM archive. Run the Unity Test Runner separately for engine and scene behaviour.
+
+Use stable Semantic Versioning. Increment PATCH for compatible fixes, MINOR for compatible features and MAJOR for breaking changes. Commit the new version in `package.json`, then push the matching tag (for example, `v1.2.3`). Only a passing tag build publishes a GitHub Release with generated notes and an installable `.tgz` file. To pin a Git installation, append the published tag as `#v1.2.3` to the package URL.
