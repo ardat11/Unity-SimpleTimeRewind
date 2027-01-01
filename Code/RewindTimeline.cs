@@ -23,7 +23,7 @@ public sealed class RewindTimeline
         if (!(seconds > 0) || float.IsInfinity(seconds))
             throw new ArgumentOutOfRangeException(nameof(seconds));
 
-        this.targets = targets;
+        this.targets = (IRewindable[])targets.Clone();
         this.interval = interval;
         int capacity = Math.Max(1, checked((int)Math.Ceiling(seconds / interval)));
         frames = new object[capacity, targets.Length];
@@ -51,10 +51,13 @@ public sealed class RewindTimeline
         next = Count = 0;
     }
 
-    internal bool SampleDue(float deltaTime) => elapsed + deltaTime >= interval;
+    private static bool ValidDelta(float deltaTime) => deltaTime > 0 && !float.IsInfinity(deltaTime);
+
+    internal bool SampleDue(float deltaTime) => ValidDelta(deltaTime) && elapsed + deltaTime >= interval;
 
     public void Advance(float deltaTime, IRewindable[] ghost = null, int delay = 1)
     {
+        if (!ValidDelta(deltaTime)) return;
         elapsed += deltaTime;
         if (elapsed < interval) return;
 

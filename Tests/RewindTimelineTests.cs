@@ -57,7 +57,7 @@ public class RewindTimelineTests
     {
         for (int i = 1; i <= 10; i++) Record(i);
         Assert.AreEqual(3, timeline.Count);
-        timeline.Begin(float.PositiveInfinity);
+        Assert.IsTrue(timeline.Begin(float.PositiveInfinity));
         timeline.Advance(4);
         Assert.AreEqual(8, target.Value);
         Assert.IsFalse(timeline.IsRewinding);
@@ -140,5 +140,36 @@ public class RewindTimelineTests
         Assert.IsFalse(timeline.Begin(seconds));
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             new RewindTimeline(new[] { target }, 5f, seconds));
+    }
+
+    [TestCase(float.NaN)]
+    [TestCase(float.PositiveInfinity)]
+    [TestCase(-1f)]
+    public void InvalidTimeDoesNotCorruptRecordingOrPlayback(float delta)
+    {
+        timeline.Advance(0.5f);
+        timeline.Advance(delta);
+        Assert.AreEqual(0, timeline.Count);
+        timeline.Advance(0.5f);
+        Assert.AreEqual(1, timeline.Count);
+        Assert.IsTrue(timeline.Begin(1));
+        timeline.Advance(delta);
+        Assert.IsTrue(timeline.IsRewinding);
+        timeline.Advance(1);
+        Assert.IsFalse(timeline.IsRewinding);
+    }
+
+    [Test]
+    public void CallerCannotRedirectRecordedStateByReplacingTargetArrayEntries()
+    {
+        var slots = new[] { target };
+        timeline = new RewindTimeline(slots, 3, 1);
+        Record(7);
+        slots[0] = new Target();
+        target.Value = 0;
+        timeline.Begin(1);
+        timeline.Advance(1);
+        Assert.AreEqual(7, target.Value);
+        Assert.AreEqual(0, slots[0].Value);
     }
 }
